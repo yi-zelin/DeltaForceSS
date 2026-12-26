@@ -1,0 +1,693 @@
+# Frontend item metadata; thumbnail paths are relative to frontend/public.
+item_metadata:
+  tech:
+    "AN94突击步枪":
+      level: null
+      thumbnail: thumbnails/tech/0001.webp
+    "M249轻机枪":
+      level: null
+      thumbnail: thumbnails/tech/0002.webp
+    "QJB201轻机枪":
+      level: null
+      thumbnail: thumbnails/tech/0003.webp
+    "PKM通用机枪":
+      level: null
+      thumbnail: thumbnails/tech/0004.webp
+    "M4A1突击步枪":
+      level: null
+      thumbnail: thumbnails/tech/0005.webp
+    "AUG突击步枪":
+      level: null
+      thumbnail: thumbnails/tech/0006.webp
+    "SCAR-H战斗步枪":
+      level: null
+      thumbnail: thumbnails/tech/0007.webp
+    "P90冲锋枪":
+      level: null
+      thumbnail: thumbnails/tech/0008.webp
+    "MK4冲锋枪":
+      level: null
+      thumbnail: thumbnails/tech/0009.webp
+    "QCQ171冲锋枪":
+      level: null
+      thumbnail: thumbnails/tech/0010.webp
+    "SR-3M紧凑突击步枪":
+      level: null
+      thumbnail: thumbnails/tech/0011.webp
+    "SKS射手步枪":
+      level: null
+      thumbnail: thumbnails/tech/0012.webp
+    "AKM突击步枪":
+      level: null
+      thumbnail: thumbnails/tech/0013.webp
+    "M700狙击步枪":
+      level: null
+      thumbnail: thumbnails/tech/0014.webp
+    "PSG-1射手步枪":
+      level: null
+      thumbnail: thumbnails/tech/0015.webp
+    "SVD狙击步枪":
+      level: null
+      thumbnail: thumbnails/tech/0016.webp
+    "FS-12霰弹枪":
+      level: null
+      thumbnail: thumbnails/tech/0017.webp
+    "MCX LT突击步枪":
+      level: null
+      thumbnail: thumbnails/tech/0018.webp
+    "腾龙突击步枪":
+      level: null
+      thumbnail: thumbnails/tech/0019.webp
+    "M14射手步枪":
+      level: null
+      thumbnail: thumbnails/tech/0020.webp
+    "RM227突击步枪":
+      level: null
+      thumbnail: thumbnails/tech/0021.webp
+    "AK-12突击步枪":
+      level: null
+      thumbnail: thumbnails/tech/0022.webp
+    "复合弓":
+      level: null
+      thumbnail: thumbnails/tech/0023.webp
+    "影袭导轨枪托":
+      level: 4
+      thumbnail: thumbnails/tech/0024.webp
+    "UR特种战术枪托":
+      level: 4
+      thumbnail: thumbnails/tech/0025.webp
+    "影袭托芯枪托":
+      level: 4
+      thumbnail: thumbnails/tech/0026.webp
+    "MRGS镂空枪托":
+      level: 4
+      thumbnail: thumbnails/tech/0027.webp
+    "416轻型枪托":
+      level: 3
+      thumbnail: thumbnails/tech/0028.webp
+    "闪电导轨枪托":
+      level: 3
+      thumbnail: thumbnails/tech/0029.webp
+    "416稳固枪托":
+      level: 3
+      thumbnail: thumbnails/tech/0030.webp
+    "枢机稳固枪托":
+      level: 3
+      thumbnail: thumbnails/tech/0031.webp
+    "侵掠核心枪托":
+      level: 3
+      thumbnail: thumbnails/tech/0032.webp
+    "骨架狙击枪托":
+      level: 3
+      thumbnail: thumbnails/tech/0033.webp
+    "轻语战术消音器":
+      level: 4
+      thumbnail: thumbnails/tech/0034.webp
+    "钛金竞赛制退器":
+      level: 4
+      thumbnail: thumbnails/tech/0035.webp
+    "先进多口径消音器":
+      level: 4
+      thumbnail: thumbnails/tech/0036.webp
+    "沙暴垂直补偿器":
+      level: 4
+      thumbnail: thumbnails/tech/0037.webp
+    "堡垒水平补偿器":
+      level: 4
+      thumbnail: thumbnails/tech/0038.webp
+    "死寂消音器":
+      level: 4
+      thumbnail: thumbnails/tech/0039.webp
+    "海神消焰器":
+      level: 4
+      thumbnail: thumbnails/tech/0040.webp
+    "薪火螺旋消焰器":
+      level: 4
+      thumbnail: thumbnails/tech/0041.webp
+    "M7实用消音器":
+      level: 4
+      thumbnail: thumbnails/tech/0042.webp
+    "炽火抑制器":
+      level: 4
+      thumbnail: thumbnails/tech/0043.webp
+    "密令斜角握把":
+      level: 4
+      thumbnail: thumbnails/tech/0044.webp
+    "共振人体工程握把":
+      level: 4
+      thumbnail: thumbnails/tech/0045.webp
+    "相位战斗前握把":
+      level: 4
+      thumbnail: thumbnails/tech/0046.webp
+    "幻影垂直握把":
+      level: 4
+      thumbnail: thumbnails/tech/0047.webp
+    "共振二代前握把":
+      level: 4
+      thumbnail: thumbnails/tech/0048.webp
+    "伸缩脚架握把":
+      level: 4
+      thumbnail: thumbnails/tech/0049.webp
+    "黎明三角手电握把":
+      level: 4
+      thumbnail: thumbnails/tech/0050.webp
+    "破晓垂直手电握把":
+      level: 4
+      thumbnail: thumbnails/tech/0051.webp
+    "CR棱镜阻手器":
+      level: 4
+      thumbnail: thumbnails/tech/0052.webp
+    "X25U斜侧战斗握把":
+      level: 4
+      thumbnail: thumbnails/tech/0053.webp
+    "竞赛阻手器":
+      level: 4
+      thumbnail: thumbnails/tech/0054.webp
+    "K1精英斜角握把":
+      level: 4
+      thumbnail: thumbnails/tech/0055.webp
+    "斜角阻手器":
+      level: 4
+      thumbnail: thumbnails/tech/0056.webp
+    "战术三角握把":
+      level: 4
+      thumbnail: thumbnails/tech/0057.webp
+    "战术垂直握把":
+      level: 4
+      thumbnail: thumbnails/tech/0058.webp
+    "RK-0前握把":
+      level: 4
+      thumbnail: thumbnails/tech/0059.webp
+    "棱镜通用二倍光学瞄具":
+      level: 4
+      thumbnail: thumbnails/tech/0060.webp
+    "先进热融合全息瞄准镜":
+      level: 4
+      thumbnail: thumbnails/tech/0061.webp
+    "先进白热成像战斗瞄准镜":
+      level: 4
+      thumbnail: thumbnails/tech/0062.webp
+    "灵眼3/7弹道计算狙击镜":
+      level: 4
+      thumbnail: thumbnails/tech/0063.webp
+    "M157火控光学系统":
+      level: 4
+      thumbnail: thumbnails/tech/0064.webp
+    "1p-29俄制3倍瞄准镜":
+      level: 4
+      thumbnail: thumbnails/tech/0065.webp
+    "视点3倍瞄准镜":
+      level: 4
+      thumbnail: thumbnails/tech/0066.webp
+    "XCOG突击3.5倍瞄准镜":
+      level: 3
+      thumbnail: thumbnails/tech/0067.webp
+    "6/12神射手变倍狙击镜":
+      level: 4
+      thumbnail: thumbnails/tech/0068.webp
+    "3/7可调倍率狙击镜":
+      level: 4
+      thumbnail: thumbnails/tech/0069.webp
+    "光学狙击8倍瞄准镜":
+      level: 4
+      thumbnail: thumbnails/tech/0070.webp
+    "侦查1.5/5可调瞄准镜":
+      level: 4
+      thumbnail: thumbnails/tech/0071.webp
+    "HAMR组合瞄准镜":
+      level: 4
+      thumbnail: thumbnails/tech/0072.webp
+    "ACOG精准六倍镜":
+      level: 3
+      thumbnail: thumbnails/tech/0073.webp
+    "侧置Osight微型瞄准镜":
+      level: 4
+      thumbnail: thumbnails/tech/0074.webp
+    "侧置战斗红点瞄准镜":
+      level: 4
+      thumbnail: thumbnails/tech/0075.webp
+    "侧置微型红点瞄准镜":
+      level: 4
+      thumbnail: thumbnails/tech/0076.webp
+    "侧置XRO快速反应瞄准镜":
+      level: 4
+      thumbnail: thumbnails/tech/0077.webp
+    "侧置全景红点瞄准镜":
+      level: 4
+      thumbnail: thumbnails/tech/0078.webp
+    "okp-7反式瞄准镜":
+      level: 3
+      thumbnail: thumbnails/tech/0079.webp
+    "XRO快速反应瞄准镜":
+      level: 3
+      thumbnail: thumbnails/tech/0080.webp
+    "微型瞄具增高架":
+      level: 3
+      thumbnail: thumbnails/tech/0081.webp
+    "LPVO多倍率战斗瞄具":
+      level: 4
+      thumbnail: thumbnails/tech/0082.webp
+    "全景红点瞄准镜":
+      level: 3
+      thumbnail: thumbnails/tech/0083.webp
+    "战斗红点瞄准镜":
+      level: 3
+      thumbnail: thumbnails/tech/0084.webp
+    "Osight微型瞄准镜":
+      level: 3
+      thumbnail: thumbnails/tech/0085.webp
+    "微型红点瞄准镜":
+      level: 3
+      thumbnail: thumbnails/tech/0086.webp
+    "Cobra准直式瞄准镜":
+      level: 3
+      thumbnail: thumbnails/tech/0087.webp
+    "多用途战术增高架":
+      level: 3
+      thumbnail: thumbnails/tech/0088.webp
+    "俄式准直二倍瞄准镜":
+      level: 2
+      thumbnail: thumbnails/tech/0089.webp
+    "稳固握把底座":
+      level: null
+      thumbnail: thumbnails/tech/0090.webp
+    "平衡握把底座":
+      level: null
+      thumbnail: thumbnails/tech/0091.webp
+    "侵袭后握把":
+      level: null
+      thumbnail: thumbnails/tech/0092.webp
+    "RK3后握把":
+      level: null
+      thumbnail: thumbnails/tech/0093.webp
+    "HVK旋风强化导气":
+      level: null
+      thumbnail: thumbnails/tech/0094.webp
+    "OLIGHT Baldr Pro R多功能手电":
+      level: 4
+      thumbnail: thumbnails/tech/0095.webp
+    "PERST-7蓝色激光镭指":
+      level: 4
+      thumbnail: thumbnails/tech/0096.webp
+    "DBAL-X2紫色激光镭指":
+      level: 4
+      thumbnail: thumbnails/tech/0097.webp
+    "LA-3C绿色激光镭指":
+      level: 4
+      thumbnail: thumbnails/tech/0098.webp
+    "PEQ-2红色激光镭指":
+      level: 4
+      thumbnail: thumbnails/tech/0099.webp
+    "耀斑战术手电":
+      level: 4
+      thumbnail: thumbnails/tech/0100.webp
+    "OLIGHT Odin S战术手电":
+      level: 4
+      thumbnail: thumbnails/tech/0101.webp
+    "蜂网遮光罩":
+      level: 4
+      thumbnail: thumbnails/tech/0102.webp
+    "OLIGHT WARRIOR 3S战术手电":
+      level: 4
+      thumbnail: thumbnails/tech/0103.webp
+  medical:
+    "高级护甲维修组合":
+      level: 6
+      thumbnail: thumbnails/medical/0001.webp
+    "高级头盔维修组合":
+      level: 6
+      thumbnail: thumbnails/medical/0002.webp
+    "精密护甲维修包":
+      level: 5
+      thumbnail: thumbnails/medical/0003.webp
+    "精密头盔维修包":
+      level: 5
+      thumbnail: thumbnails/medical/0004.webp
+    "战地医疗箱":
+      level: 5
+      thumbnail: thumbnails/medical/0005.webp
+    "体能强化剂":
+      level: 4
+      thumbnail: thumbnails/medical/0006.webp
+    "感知强化剂":
+      level: 4
+      thumbnail: thumbnails/medical/0007.webp
+    "M2肌肉注射剂":
+      level: 4
+      thumbnail: thumbnails/medical/0008.webp
+    "体能激活针":
+      level: 3
+      thumbnail: thumbnails/medical/0009.webp
+    "OE2战斗兴奋剂":
+      level: 3
+      thumbnail: thumbnails/medical/0010.webp
+    "感知激活针":
+      level: 3
+      thumbnail: thumbnails/medical/0011.webp
+    "M1肌肉强化针":
+      level: 3
+      thumbnail: thumbnails/medical/0012.webp
+    "去甲肾上腺素":
+      level: 3
+      thumbnail: thumbnails/medical/0013.webp
+  armor:
+    "H70 夜视精英头盔":
+      level: 6
+      thumbnail: thumbnails/armor/0001.webp
+    "DICH-9重型头盔":
+      level: 6
+      thumbnail: thumbnails/armor/0002.webp
+    "GT5 指挥官头盔":
+      level: 6
+      thumbnail: thumbnails/armor/0003.webp
+    "泰坦防弹装甲":
+      level: 6
+      thumbnail: thumbnails/armor/0004.webp
+    "金刚防弹衣":
+      level: 6
+      thumbnail: thumbnails/armor/0005.webp
+    "特里克MAS2.0装甲":
+      level: 6
+      thumbnail: thumbnails/armor/0006.webp
+    "GTO重型战术背包":
+      level: 6
+      thumbnail: thumbnails/armor/0007.webp
+    "D7战术背包":
+      level: 6
+      thumbnail: thumbnails/armor/0008.webp
+    "DAR突击手胸挂":
+      level: 5
+      thumbnail: thumbnails/armor/0009.webp
+    "黑鹰野战胸挂":
+      level: 5
+      thumbnail: thumbnails/armor/0010.webp
+    "飓风战术胸挂":
+      level: 5
+      thumbnail: thumbnails/armor/0011.webp
+    "GN 重型夜视头盔":
+      level: 5
+      thumbnail: thumbnails/armor/0012.webp
+    "DICH-1战术头盔":
+      level: 5
+      thumbnail: thumbnails/armor/0013.webp
+    "GN 重型头盔":
+      level: 5
+      thumbnail: thumbnails/armor/0014.webp
+    "H09 防爆头盔":
+      level: 5
+      thumbnail: thumbnails/armor/0015.webp
+    "Mask-1铁壁头盔":
+      level: 5
+      thumbnail: thumbnails/armor/0016.webp
+    "重型突击背心":
+      level: 5
+      thumbnail: thumbnails/armor/0017.webp
+    "FS复合防弹衣":
+      level: 5
+      thumbnail: thumbnails/armor/0018.webp
+    "Hvk-2防弹衣":
+      level: 5
+      thumbnail: thumbnails/armor/0019.webp
+    "精英防弹背心":
+      level: 5
+      thumbnail: thumbnails/armor/0020.webp
+    "GT5野战背包":
+      level: 5
+      thumbnail: thumbnails/armor/0021.webp
+    "D3战术登山包":
+      level: 5
+      thumbnail: thumbnails/armor/0022.webp
+    "HLS-2重型背包":
+      level: 5
+      thumbnail: thumbnails/armor/0023.webp
+    "ALS背负系统":
+      level: 5
+      thumbnail: thumbnails/armor/0024.webp
+    "GIR野战胸挂":
+      level: 4
+      thumbnail: thumbnails/armor/0025.webp
+    "DRC先进侦察胸挂":
+      level: 4
+      thumbnail: thumbnails/armor/0026.webp
+    "突击者战术背心":
+      level: 4
+      thumbnail: thumbnails/armor/0027.webp
+    "强袭战术背心":
+      level: 4
+      thumbnail: thumbnails/armor/0028.webp
+    "GN 久战重型夜视头盔":
+      level: 4
+      thumbnail: thumbnails/armor/0029.webp
+    "MHS 战术头盔":
+      level: 4
+      thumbnail: thumbnails/armor/0030.webp
+    "GT1 战术头盔":
+      level: 4
+      thumbnail: thumbnails/armor/0031.webp
+    "D6 战术头盔":
+      level: 4
+      thumbnail: thumbnails/armor/0032.webp
+    "DICH 训练头盔":
+      level: 4
+      thumbnail: thumbnails/armor/0033.webp
+    "MK-2战术背心":
+      level: 4
+      thumbnail: thumbnails/armor/0034.webp
+    "DT-AVS防弹衣":
+      level: 4
+      thumbnail: thumbnails/armor/0035.webp
+    "突击手防弹背心":
+      level: 4
+      thumbnail: thumbnails/armor/0036.webp
+    "HMP特勤防弹衣":
+      level: 4
+      thumbnail: thumbnails/armor/0037.webp
+    "生存战术背包":
+      level: 4
+      thumbnail: thumbnails/armor/0038.webp
+    "GT1户外登山包":
+      level: 4
+      thumbnail: thumbnails/armor/0039.webp
+    "D2战术登山包":
+      level: 4
+      thumbnail: thumbnails/armor/0040.webp
+    "野战徒步背包":
+      level: 4
+      thumbnail: thumbnails/armor/0041.webp
+    "MAP侦察背包":
+      level: 4
+      thumbnail: thumbnails/armor/0042.webp
+  work:
+    ".50 BMG M903 SLAP":
+      level: 6
+      thumbnail: thumbnails/work/0001.webp
+    ".50 BMG M3 K-0":
+      level: 6
+      thumbnail: thumbnails/work/0002.webp
+    ".50 BMG M10 RAZ0R":
+      level: 6
+      thumbnail: thumbnails/work/0003.webp
+    "7.62x54R SNB":
+      level: 6
+      thumbnail: thumbnails/work/0004.webp
+    "7.62x51mm M61":
+      level: 6
+      thumbnail: thumbnails/work/0005.webp
+    "6.8x51mm AP":
+      level: 6
+      thumbnail: thumbnails/work/0006.webp
+    ".338 Lap Mag AP":
+      level: 6
+      thumbnail: thumbnails/work/0007.webp
+    ".300 BLK TTV":
+      level: 5
+      thumbnail: thumbnails/work/0008.webp
+    "9x19mm 7N30":
+      level: 5
+      thumbnail: thumbnails/work/0009.webp
+    "45-70 Govt FTX":
+      level: 5
+      thumbnail: thumbnails/work/0010.webp
+    "碳纤维穿甲箭矢":
+      level: 5
+      thumbnail: thumbnails/work/0011.webp
+    "9x39mm BP":
+      level: 5
+      thumbnail: thumbnails/work/0012.webp
+    "7.62x54R BT":
+      level: 5
+      thumbnail: thumbnails/work/0013.webp
+    "7.62x51mm M62":
+      level: 5
+      thumbnail: thumbnails/work/0014.webp
+    "7.62x39mm AP":
+      level: 5
+      thumbnail: thumbnails/work/0015.webp
+    "6.8x51mm Hybrid":
+      level: 5
+      thumbnail: thumbnails/work/0016.webp
+    "5.8x42mm DVC12":
+      level: 5
+      thumbnail: thumbnails/work/0017.webp
+    "5.7x28mm SS190":
+      level: 5
+      thumbnail: thumbnails/work/0018.webp
+    "5.56x45mm M995":
+      level: 5
+      thumbnail: thumbnails/work/0019.webp
+    "5.45x39mm BS":
+      level: 5
+      thumbnail: thumbnails/work/0020.webp
+    "4.6x30mm AP SX":
+      level: 5
+      thumbnail: thumbnails/work/0021.webp
+    "12.7x55mm PS12B":
+      level: 5
+      thumbnail: thumbnails/work/0022.webp
+    ".45 ACP Super":
+      level: 5
+      thumbnail: thumbnails/work/0023.webp
+    ".300 BLK TAC-TX":
+      level: 5
+      thumbnail: thumbnails/work/0024.webp
+    ".300 BLK TIV":
+      level: 4
+      thumbnail: thumbnails/work/0025.webp
+    "5.45x39mm SPALL":
+      level: 4
+      thumbnail: thumbnails/work/0026.webp
+    "5.56x45mm CINDER":
+      level: 4
+      thumbnail: thumbnails/work/0027.webp
+    "45-70 Govt FMJ":
+      level: 4
+      thumbnail: thumbnails/work/0028.webp
+    "碳纤维刺骨箭矢":
+      level: 4
+      thumbnail: thumbnails/work/0029.webp
+    "9x39mm SP6":
+      level: 4
+      thumbnail: thumbnails/work/0030.webp
+    "9x19mm PBP":
+      level: 4
+      thumbnail: thumbnails/work/0031.webp
+    "7.62x54R LPS":
+      level: 4
+      thumbnail: thumbnails/work/0032.webp
+    "7.62x51mm M80":
+      level: 4
+      thumbnail: thumbnails/work/0033.webp
+    "7.62x39mm BP":
+      level: 4
+      thumbnail: thumbnails/work/0034.webp
+    "6.8x51mm FMJ":
+      level: 4
+      thumbnail: thumbnails/work/0035.webp
+    "5.8x42mm DBP10":
+      level: 4
+      thumbnail: thumbnails/work/0036.webp
+    "5.7x28mm SS193":
+      level: 4
+      thumbnail: thumbnails/work/0037.webp
+    "5.56x45mm M855A1":
+      level: 4
+      thumbnail: thumbnails/work/0038.webp
+    "5.45x39mm BT":
+      level: 4
+      thumbnail: thumbnails/work/0039.webp
+    "4.6x30mm FMJ SX":
+      level: 4
+      thumbnail: thumbnails/work/0040.webp
+    "12.7x55mm PD12双头弹":
+      level: 4
+      thumbnail: thumbnails/work/0041.webp
+    "12.7x55mm PS12":
+      level: 4
+      thumbnail: thumbnails/work/0042.webp
+    "12 Gauge 龙息弹":
+      level: 4
+      thumbnail: thumbnails/work/0043.webp
+    "12 Gauge 独头 AP-20":
+      level: 4
+      thumbnail: thumbnails/work/0044.webp
+    ".50 AE FMJ":
+      level: 4
+      thumbnail: thumbnails/work/0045.webp
+    ".45 ACP AP":
+      level: 4
+      thumbnail: thumbnails/work/0046.webp
+    ".357 Magnum FMJ":
+      level: 4
+      thumbnail: thumbnails/work/0047.webp
+    ".300 BLK FMJ":
+      level: 4
+      thumbnail: thumbnails/work/0048.webp
+    "45-70 Govt RN":
+      level: 3
+      thumbnail: thumbnails/work/0049.webp
+    "玻纤柳叶箭矢":
+      level: 3
+      thumbnail: thumbnails/work/0050.webp
+    "9x39mm SP5":
+      level: 3
+      thumbnail: thumbnails/work/0051.webp
+    "9x19mm AP6.3":
+      level: 3
+      thumbnail: thumbnails/work/0052.webp
+    "7.62x54R T46M":
+      level: 3
+      thumbnail: thumbnails/work/0053.webp
+    "7.62x51mm BPZ":
+      level: 3
+      thumbnail: thumbnails/work/0054.webp
+    "7.62x39mm PS":
+      level: 3
+      thumbnail: thumbnails/work/0055.webp
+    "5.8x42mm DVP88":
+      level: 3
+      thumbnail: thumbnails/work/0056.webp
+    "5.7x28mm L191":
+      level: 3
+      thumbnail: thumbnails/work/0057.webp
+    "5.56x45mm M855":
+      level: 3
+      thumbnail: thumbnails/work/0058.webp
+    "5.45x39mm PS":
+      level: 3
+      thumbnail: thumbnails/work/0059.webp
+    "4.6x30mm Subsonic SX":
+      level: 3
+      thumbnail: thumbnails/work/0060.webp
+    "12.7x55mm PS12A":
+      level: 3
+      thumbnail: thumbnails/work/0061.webp
+    "12 Gauge 独头 FTX":
+      level: 3
+      thumbnail: thumbnails/work/0062.webp
+    "12 Gauge 箭形弹":
+      level: 3
+      thumbnail: thumbnails/work/0063.webp
+    ".50 AE JHP":
+      level: 3
+      thumbnail: thumbnails/work/0064.webp
+    ".45 ACP FMJ":
+      level: 3
+      thumbnail: thumbnails/work/0065.webp
+    ".357 Magnum JHP":
+      level: 3
+      thumbnail: thumbnails/work/0066.webp
+    ".357 Magnum 9号霰射\"鼠弹\"":
+      level: 3
+      thumbnail: thumbnails/work/0067.webp
+    ".300 BLK V-Max":
+      level: 3
+      thumbnail: thumbnails/work/0068.webp
+    "9x19mm RIP":
+      level: 3
+      thumbnail: thumbnails/work/0069.webp
+    "5.7x28mm R37.F":
+      level: 3
+      thumbnail: thumbnails/work/0070.webp
+    ".45 ACP RIP":
+      level: 3
+      thumbnail: thumbnails/work/0071.webp

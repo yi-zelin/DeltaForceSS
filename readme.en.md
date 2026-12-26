@@ -1,6 +1,9 @@
+## Windows desktop source
+
+See the [desktop build instructions](readme.md). Supply the Windows Tesseract runtime under `dist/Tesseract-OCR/`, including `tesseract.exe` and `tessdata/chi_sim.traineddata`. The packaged application requests administrator privileges on launch.
+
 ## ✔ Updates
 Please star the project, thank you!  
-There likely won't be any more functional updates.  
 Update to the latest version to support **Season S5 - Breaking the Wall**.
 
 ## Disclaimer
