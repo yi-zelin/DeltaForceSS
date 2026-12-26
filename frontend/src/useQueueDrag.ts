@@ -42,7 +42,7 @@ export function useQueueDrag(move: (from: number, to: number) => void) {
       const bounds = row.getBoundingClientRect()
       return event.clientY >= bounds.top && event.clientY <= bounds.bottom
     })
-    if (target < 0 || target === drag.index) return
+    if (target < 0 || target === drag.index || candidates[target].dataset.locked === 'true') return
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       for (const row of candidates) {
         const content = row.firstElementChild

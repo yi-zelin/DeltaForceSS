@@ -1,14 +1,15 @@
 import { useId, useRef } from 'react'
-import levels from './item-levels.json'
+import { itemMetadata } from './itemMetadata'
+import type { Department } from './manufacturing'
 
-const itemLevels: Record<string, number> = levels
-
-export function ItemOptionLabel({ name }: { name: string }) {
-  return <span className="item-picker-label" data-level={itemLevels[name]}>{name}</span>
+export function ItemOptionLabel({ department, name }: { department: Department; name: string }) {
+  const level = itemMetadata(department, name)?.level
+  return <span className="item-picker-label" data-level={level != null && level >= 2 && level <= 6 ? level : undefined}>{name}</span>
 }
 
-export function ItemPicker({ label, options, value, change, placeholder, triggerText }: {
-  label: string; options: string[]; value: number | undefined; placeholder?: string; triggerText?: string; change: (value: number) => void
+export function ItemPicker({ department, label, options, value, change, placeholder, triggerText }: {
+  department: Department; label: string; options: string[]; value: number | undefined
+  placeholder?: string; triggerText?: string; change: (value: number) => void
 }) {
   const id = useId()
   const trigger = useRef<HTMLButtonElement>(null)
@@ -49,7 +50,7 @@ export function ItemPicker({ label, options, value, change, placeholder, trigger
       }}>
       {options.map((name, index) => <button key={name} type="button" role="option" aria-selected={index === value}
         onClick={() => choose(index)}>
-        <ItemOptionLabel name={name} />{index === value && <span aria-hidden="true">✓</span>}
+        <ItemOptionLabel department={department} name={name} />{index === value && <span aria-hidden="true">✓</span>}
       </button>)}
     </div>
   </>

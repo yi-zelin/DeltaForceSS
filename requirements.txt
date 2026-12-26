@@ -6,5 +6,6 @@ pyautogui==0.9.54
 pytesseract==0.3.13
 pywin32==310
 PyYAML==6.0.2
-PyYAML==6.0.2
 rapidfuzz==3.12.2
+ruamel.yaml==0.19.1
+pywebview==6.2.1

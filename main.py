@@ -14,10 +14,10 @@ import win32gui, win32con
 import dxcam
 from datetime import datetime, timedelta
 from rapidfuzz import fuzz
-from datetime import datetime
 from ruamel.yaml import YAML
 from ruamel.yaml.comments import CommentedSeq
-import ctypes
+from threading import local
+from pathlib import Path
 
 class IncorrectPageError(Exception):
     def __init__(self, message="未检测到特勤处建造界面"):
@@ -29,10 +29,12 @@ class IncorrectResolution(Exception):
         self.message = message
         super().__init__(self.message)
 
-with open('config.yaml', 'r', encoding='utf-8') as fin:
+PROJECT_ROOT = Path(__file__).resolve().parent
+
+with open(PROJECT_ROOT / 'config.yaml', 'r', encoding='utf-8') as fin:
     config = yaml.load(fin, Loader=yaml.FullLoader)
 
-with open('user_config.yaml', 'r', encoding='utf-8') as fin:
+with open(PROJECT_ROOT / 'user_config.yaml', 'r', encoding='utf-8') as fin:
     user_config = yaml.load(fin, Loader=yaml.FullLoader)
 
 OUTPUT_DIR = './log'
@@ -80,7 +82,7 @@ def update_wait_list():
                     return
         raise ValueError(f'Incorrect name: {target_name}')
     
-    with open('user_config.yaml', 'r', encoding='utf-8') as fin:
+    with open(PROJECT_ROOT / 'user_config.yaml', 'r', encoding='utf-8') as fin:
         user_config = yaml.load(fin, Loader=yaml.FullLoader)
     
     for dep in ['tech', 'work', 'medical', 'armor']:
@@ -131,36 +133,118 @@ def write_user_config(department):
         yaml.dump(user_config, file)
 
 valid_resolution = {(1920, 1080), (2560, 1440), (3840, 2160)}
-def set_screen_resolution():
-    width, height = pyautogui.size()
-    if (width, height) not in valid_resolution:
-        raise IncorrectResolution(f'非法分辨率: {width}x{height}, 只支持 {valid_resolution}\n以游戏分辨率为准')
+def restore_game_window(hwnd, settle_seconds=6):
+    if not hwnd or not win32gui.IsWindow(hwnd):
+        raise IncorrectPageError('未找到游戏窗口，请先打开游戏。')
+    win32gui.ShowWindow(hwnd, win32con.SW_RESTORE)
+    trace_operation(f'Game window restored; waiting {settle_seconds}s')
+    operation_wait(settle_seconds)
+
+
+def set_screen_resolution(hwnd=None):
     global scale_factor
+    screen_width, screen_height = pyautogui.size()
+    if hwnd is None:
+        width, height = screen_width, screen_height
+        operation_context.game_region = None
+    else:
+        left, top, right, bottom = win32gui.GetClientRect(hwnd)
+        width, height = right - left, bottom - top
+        x, y = win32gui.ClientToScreen(hwnd, (left, top))
+        operation_context.game_region = (x, y, x + width, y + height)
+
+    trace_operation(f'Resolution read: {width}x{height}')
+    if (width, height) not in valid_resolution:
+        supported = '、'.join(f'{w} × {h}' for w, h in sorted(valid_resolution))
+        raise IncorrectResolution(f'当前游戏窗口：{width} × {height}。支持：{supported}。')
+    if hwnd is not None and (x < 0 or y < 0 or x + width > screen_width or y + height > screen_height):
+        raise IncorrectPageError('请将游戏窗口完整放在主显示器内。')
     print(f'当前分辨率: {width} x {height}')
     scale_factor = width / 1920
 
+
+operation_context = local()
+
+
+def trace_operation(message):
+    trace = getattr(operation_context, 'trace', None)
+    if trace is not None:
+        trace(message)
+
+
+def check_operation():
+    guard = getattr(operation_context, 'guard', None)
+    if guard is not None:
+        guard()
+
+
+def operation_wait(seconds):
+    cancel = getattr(operation_context, 'cancel', None)
+    if cancel is None:
+        time.sleep(seconds)
+    elif cancel.wait(seconds):
+        check_operation()
+
+
+def send_key(key):
+    check_operation()
+    trace_operation(f'Key send: {key}')
+    keyboard.send(key)
+
+
+def game_screen_point(x, y):
+    area = getattr(operation_context, 'game_region', None)
+    return (x + area[0], y + area[1]) if area else (x, y)
+
+
 # Mouse
+def trace_cursor(stage):
+    if getattr(operation_context, 'trace', None) is None:
+        return
+    try:
+        actual = win32gui.GetCursorPos()
+        hwnd = win32gui.WindowFromPoint(actual)
+        window_class = win32gui.GetClassName(hwnd) if hwnd else None
+    except win32gui.error as error:
+        trace_operation(f'{stage}: cursor readback failed: {error}')
+        return
+    trace_operation(f'{stage}: actual cursor={actual}, window under cursor={window_class!r} ({hwnd})')
+
+
 def click_position(position):
-    pyautogui.moveTo(position[0], position[1], duration=0.3)
+    check_operation()
+    point = game_screen_point(*position)
+    trace_cursor('Before move')
+    trace_operation(f'Mouse move to {point}')
+    pyautogui.moveTo(*point, duration=0.3)
+    trace_cursor('After move')
+    check_operation()
+    trace_operation(f'Left click requested at cursor; target={point}')
     pyautogui.click()
+    trace_cursor('After click')
+    trace_operation('Left click call returned')
+
 
 def scroll_down_x4(position):
-    pyautogui.moveTo(position[0], position[1], duration=0.3)
+    check_operation()
+    pyautogui.moveTo(*game_screen_point(*position), duration=0.3)
     for _ in range(4):
+        check_operation()
         pyautogui.scroll(-120)
         pyautogui.sleep(0.1)
-    time.sleep(1)
+    operation_wait(1)
 
 def craft(coordination):
     build_position = departments_coords['build_position']
     click_position(coordination)
-    time.sleep(1)
+    operation_wait(1)
     has_all_materials = initalize_preparation()
     if has_all_materials:
         click_position(build_position)
-        time.sleep(3)
-    keyboard.send('esc')
-    time.sleep(1)
+        operation_wait(3)
+    send_key('esc')
+    operation_wait(1)
+    return has_all_materials
 
 
 # Image
@@ -194,9 +278,11 @@ def get_camera():
     return _camera_instance
 
 def screenshot(type='binary', hint='placeholder', region=None):
+    check_operation()
     """
     region (x, y, w, h)
     """
+    trace_operation(f'Screenshot start: {hint}')
     camera = get_camera()
     frame = None
     max_retries = 3
@@ -205,9 +291,11 @@ def screenshot(type='binary', hint='placeholder', region=None):
     while attempts < max_retries:
         if region:
             x, y, w, h = region
+            x, y = game_screen_point(x, y)
             frame = camera.grab(region=(x, y, x+w, y+h))
         else:
-            frame = camera.grab()
+            area = getattr(operation_context, 'game_region', None)
+            frame = camera.grab(region=area) if area else camera.grab()
 
         # 不是None且不全黑
         if frame is not None:
@@ -220,6 +308,7 @@ def screenshot(type='binary', hint='placeholder', region=None):
     if frame is None:
         raise Exception(f'! Failed: screenshot after {max_retries} attempts !')
 
+    trace_operation(f'Screenshot captured: {hint}')
     original_img = cv2.cvtColor(frame, cv2.COLOR_RGB2BGR)
     gray = cv2.cvtColor(original_img, cv2.COLOR_BGR2GRAY)
     otsu_thresh, _ = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
@@ -341,7 +430,9 @@ def is_main_page():
     for i in range(2):
         image = screenshot('binary', 'main_page', departments_coords['tech_dep_region'])
         t_config = r'-l chi_sim --psm 7'
+        trace_operation('Page OCR start')
         text = pytesseract.image_to_string(image, config=t_config)
+        trace_operation(f'Page OCR: {text.strip()!r}')
         if '技术中心' in text:
             return True
     return False
@@ -367,12 +458,17 @@ def low_beep():
     
 def alt_tab():
     keyboard.press('alt')
-    time.sleep(0.13)
-    keyboard.press('tab')
-    time.sleep(0.1)
-    keyboard.release('tab')
-    time.sleep(0.02)
-    keyboard.release('alt')
+    try:
+        operation_wait(0.13)
+        keyboard.press('tab')
+        try:
+            operation_wait(0.1)
+        finally:
+            keyboard.release('tab')
+        operation_wait(0.02)
+    finally:
+        keyboard.release('alt')
+
 
 def buy_material():
     # purchase page
@@ -386,12 +482,12 @@ def buy_material():
         price = OCR_price(image)
         if price is not None:
             if i == trial - 1:
-                keyboard.send('esc')
-                time.sleep(1)
+                send_key('esc')
+                operation_wait(1)
                 return -1
             # cleck price to buy
             click_position(departments_coords['price_position'])
-            time.sleep(3)
+            operation_wait(3)
         else:
             return price
     return -1
@@ -421,49 +517,38 @@ def initalize_preparation():
 
     # go to buy page
     click_position(departments_coords['buy_positions'][buy_state])
-    time.sleep(3)
+    operation_wait(3)
     price = buy_material()
     if price == -1:
         print(f'! 物品购买失败, 达到了最大尝试次数, 可能是交易行缺货')
     elif price == 0:
         print(f'! 缺少无法购买的物品, 例如高级燃料， 钛合金')
-        keyboard.send('esc')
-        time.sleep(1)
+        send_key('esc')
+        operation_wait(1)
     buy_state = find_buy_state()
     return buy_state == -1
 
 def department_status(dash_img, dep_coords):
-    '''
-    return remain time in sec
-    -1: done
-    -2: not started
-    '''
-    def time_to_seconds(time_str):
-        if time_str is None:
-            return None
-        try:
-            hh, mm, ss = map(int, time_str.split(':'))
-            return hh * 3600 + mm * 60 + ss
-        except:
-            return 30*60
-    
-    # check 设备处于空闲状态
+    """Return seconds, -2 for idle, or -1 for complete."""
     x, y = dep_coords['free']
     w, h = dep_coords['free_size']
-    center_img = cropImage(dash_img, (x, y, w, h))
-    if OCR_is_free(center_img):
+    trace_operation('Idle OCR start')
+    if OCR_is_free(cropImage(dash_img, (x, y, w, h))):
         return -2
 
-    # read remain time: success -> in progress, fail -> done
     x, y = dep_coords['timmer']
     w, h = dep_coords['timmer_size']
-    timmer_img = cropImage(dash_img, (x, y, w, h))
-    remain_time = OCR_remain_time(timmer_img)
-    remain_time = time_to_seconds(remain_time)
-    
-    if remain_time is None:
+    trace_operation('Timer OCR start')
+    timer = OCR_remain_time(cropImage(dash_img, (x, y, w, h)))
+    trace_operation(f'Timer OCR: {timer!r}')
+    if timer is None:
         return -1
-    return remain_time
+    try:
+        hours, minutes, seconds = map(int, timer.split(':'))
+    except ValueError:
+        return 30 * 60
+    return hours * 3600 + minutes * 60 + seconds
+
 
 def match_list_items():
     x, y = departments_coords['list_point']
@@ -502,59 +587,98 @@ def match_list_items():
         return cells
     raise Exception('! Error: cells is empty. Please check images !')
 
-def dash_page():
-    def get_remain_times(dash_img):
-        status = []
-        for dep, coords in departments_coords['dash_page'].items():
-            status.append((dep, department_status(dash_img, coords)))
-        return status
-    
+class ConsolePlan:
+    track_started_orders = False
+
+    def refresh(self):
+        update_wait_list()
+
+    def enabled(self, department):
+        return True
+
+    def order_for(self, department):
+        order = wait_list[department]
+        return (*order, None) if order else None
+
+    def before_start(self, department):
+        write_user_config(department)
+
+    def on_scan(self, readings):
+        pass
+
+    def on_started(self, department, order, confirmed):
+        pass
+
+
+def scan_departments():
+    image = screenshot('gray', 'department_status')
+    readings = {}
+    for dep, coords in departments_coords['dash_page'].items():
+        trace_operation(f'Department scan start: {dep}')
+        readings[dep] = department_status(image, coords)
+        trace_operation(f'Department scan result: {dep} = {readings[dep]}')
+    return readings
+
+
+def dash_page(plan=None):
+    plan = plan if plan is not None else ConsolePlan()
     if debug_mode:
         setup_output_directory(OUTPUT_DIR)
-
     if not is_main_page():
         raise IncorrectPageError()
-        
-    dash_img = screenshot('gray', 'department_status')
 
-    status = get_remain_times(dash_img)
-    processing_department = []
-        
-    for dep, state in status:
+    readings = scan_departments()
+    trace_operation(f'Department readings: {readings}')
+    plan.on_scan(readings)
+    issued_orders = {}
+    for dep, state in readings.items():
+        if not plan.enabled(dep):
+            continue
         if state == -1:
             click_position(departments_coords['dash_page'][dep]['free'])
-            time.sleep(3)
-            keyboard.send('space')
-            time.sleep(3)
+            operation_wait(3)
+            send_key('space')
+            operation_wait(3)
             state = -2
-        if state == -2 and wait_list[dep]:
-            processing_department.append(dep)
-            write_user_config(dep)
-            click_position(departments_coords['dash_page'][dep]['free'])
-            time.sleep(3)
-            list_page(dep)
-            
-    dash_img = screenshot('gray', 'department_status')
-    status = get_remain_times(dash_img)
+        if state != -2:
+            continue
+
+        order = plan.order_for(dep)
+        if order is None:
+            continue
+        category, target, _ = order
+        trace_operation(f'Manufacturing target: {dep} / {target}')
+        plan.before_start(dep)
+        click_position(departments_coords['dash_page'][dep]['free'])
+        operation_wait(3)
+        issued = list_page_operation(dep, category, target)
+        if issued and plan.track_started_orders:
+            issued_orders[dep] = order
+
+    readings = scan_departments()
+    trace_operation(f'Department readings: {readings}')
+    for dep, order in issued_orders.items():
+        plan.on_started(dep, order, readings[dep] >= 0)
+    plan.on_scan(readings)
     remain_times = []
-    print(f'制造界面:')
-    for dep, state in status:
+    print('制造界面:')
+    for dep, state in readings.items():
         if state == -2:
-            if wait_list[dep]:
+            if plan.enabled(dep) and plan.order_for(dep) is not None:
                 remain_times.append(0)
             print(f'\t{dep}\t 未占用')
         elif state == -1:
-            remain_times.append(0)
+            if plan.enabled(dep):
+                remain_times.append(0)
             print(f'\t{dep}\t 完成!')
+        elif state is None:
+            print(f'\t{dep}\t 待识别')
         else:
-            remain_times.append(state)
+            if plan.enabled(dep):
+                remain_times.append(state)
             print(f'\t{dep}\t 占用中, 剩余时间:\t{state // 3600}:{(state % 3600) // 60:02d}:{state % 60:02d}')
-                
     return remain_times
 
-def list_page(department):
-    category, target = wait_list[department]
-    list_page_operation(department, category, target)
 
 def list_page_operation(department, category, target):
     reference = config['departments'][department][category]
@@ -564,8 +688,10 @@ def list_page_operation(department, category, target):
     y_offset = list_point[1]
     last_top_item = ''
     black_spot = departments_coords['list_black_spot']
-    pyautogui.moveTo(black_spot[0], black_spot[1], duration=0.3)
+    check_operation()
+    pyautogui.moveTo(*game_screen_point(*black_spot), duration=0.3)
 
+    trace_operation(f'Item list search start: {department} / {target}')
     for k in range(100):
         y1 = 2
         cells = match_list_items()
@@ -579,30 +705,40 @@ def list_page_operation(department, category, target):
         if last_top_item:
             score = fuzz.ratio(last_top_item, current_top_item)
             
+        trace_operation(f'List page {k + 1}: cells={len(cells)}, first={current_top_item!r}, previous similarity={score:.1f}')
         specialcase = '侧置' in last_top_item
 
         if score >= factor and not specialcase:
             print(f'! {department}.{category}.{target} 未找到')
             print(f'具体信息: last: {last_top_item}, OCR 结果: {current_top_item}, 相似度: {score}')
-            keyboard.send('esc')
-            # time.sleep(1)
+            send_key('esc')
+            # operation_wait(1)
             return
 
         last_top_item = current_top_item
 
+        candidates = []
         # loop list
         for i in cells:
             img, y = i
             text = OCR_item_name(img, department)
             match, score = best_match_item(text, reference)
+            if getattr(operation_context, 'trace', None) is not None:
+                candidates.append((round(fuzz.ratio(text, target), 1), text, match, round(score, 1)))
             if debug_mode:
                 print(f'{text}, {match}, {score}')
             if match is None:
                 continue
             if match == target and score >= factor :
-                craft((x, y_offset + y))
-                return
+                trace_operation(f'Target matched: {match} (score={score})')
+                return craft((x, y_offset + y))
+        if candidates:
+            closest = sorted(candidates, key=lambda candidate: candidate[0], reverse=True)[:3]
+            trace_operation(f'List page {k + 1}: target={target!r}, threshold={factor}, closest (target score, OCR text, catalog match, match score)={closest!r}')
+        trace_operation(f'List page {k + 1}: no accepted match; scrolling')
         scroll_down_x4(black_spot)
+    send_key('esc')
+    operation_wait(1)
         
 def print_restart_info(remain_time):
     restart_time = datetime.now() + timedelta(seconds=remain_time)
@@ -622,40 +758,41 @@ def print_restart_info(remain_time):
     print(output)
     
 
+def run_manufacturing_round(hwnd, background_mode, plan, prepare=None):
+    global departments_coords
+    high_beep()
+    operation_wait(1)
+    if background_mode:
+        restore_game_window(hwnd, settle_seconds=3)
+    restore_game_window(hwnd)
+    check_operation()
+    set_screen_resolution(hwnd)
+    departments_coords = scale_coords(config['departments_coords'])
+    if prepare is not None:
+        prepare()
+
+    plan.refresh()
+    remain_times = dash_page(plan)
+    plan.refresh()
+    operation_wait(3)
+    remain_time = min(remain_times, default=0) + 5
+    if background_mode:
+        check_operation()
+        alt_tab()
+    print_restart_info(remain_time)
+    low_beep()
+    return remain_time
+
+
 def main():
     print('###### 程序初始化 ######')
     background_mode = user_config['background_mode']
-    hwnd = win32gui.FindWindow('UnrealWindow', '三角洲行动  ')
-    
+    plan = ConsolePlan()
+
     while True:
         try:
-            high_beep()
-            time.sleep(1)
-            if background_mode:
-                win32gui.ShowWindow(hwnd, win32con.SW_RESTORE)
-                time.sleep(3)  
-            win32gui.ShowWindow(hwnd, win32con.SW_RESTORE)
-            time.sleep(6)
-
-            set_screen_resolution()
-            global departments_coords
-            departments_coords = {k: scale_coords(v) for k, v in config['departments_coords'].items()}
-
-            update_wait_list()
-            remain_times = dash_page()
-            update_wait_list()
-            
-            time.sleep(3)
-            
-            remain_time = min(remain_times)
-            remain_time += 30     # 30 sec buffer
-            
-            if background_mode:
-                alt_tab()
-                    
-            print_restart_info(remain_time)
-            low_beep()
-            time.sleep(remain_time)
+            hwnd = win32gui.FindWindow('UnrealWindow', '三角洲行动  ')
+            operation_wait(run_manufacturing_round(hwnd, background_mode, plan))
         except IncorrectPageError as e:
             low_beep()
             print(f'界面异常: {e}')
@@ -665,14 +802,14 @@ def main():
             print(e)
             input('程序异常, 按 *回车* 键退出')
             return
-            
+
 
 def list_OCR_test(department, categories):
     global departments_coords
     departments_coords = {k: scale_coords(v) for k, v in config['departments_coords'].items()}
     hwnd = win32gui.FindWindow('UnrealWindow', '三角洲行动  ')
     win32gui.ShowWindow(hwnd, win32con.SW_RESTORE)
-    time.sleep(4)
+    operation_wait(4)
     
     list_size = departments_coords['list_size']
     list_point = departments_coords['list_point']
@@ -704,7 +841,7 @@ def list_OCR_test(department, categories):
                         pyautogui.scroll(5000)
                         pyautogui.sleep(0.5)
                         low_beep()
-                        time.sleep(2)
+                        operation_wait(2)
                         break
                     else:
                         print(f'xxxx {OCR_text} match: {match} at: {score}')
@@ -713,27 +850,6 @@ def list_OCR_test(department, categories):
                     scroll_down_x4(config['departments_coords']['list_black_spot'])
     high_beep()
 
-def test1():
-    def callback(hwnd, extra):
-        if win32gui.IsWindowVisible(hwnd):
-            title = win32gui.GetWindowText(hwnd)
-            class_name = win32gui.GetClassName(hwnd)
-            if title:  # Only show windows with titles
-                print(f"HWND: {hwnd}, Class Name: {class_name}, Title: {title}")
-
-    win32gui.EnumWindows(callback, None)
-
-def test2():
-    set_screen_resolution()
-    update_wait_list()
-    print(wait_list)
-    global departments_coords
-    departments_coords = {k: scale_coords(v) for k, v in config['departments_coords'].items()}
-    write_user_config('tech')
-    update_wait_list()
-    print(wait_list)
-
 
 if __name__ == "__main__":
     main()
-    # list_OCR_test('tech',['握把'])

@@ -1,10 +1,30 @@
 ## 🌐 [English README](readme.en.md)
 
+## Windows 桌面版源码
+
+使用 Python 3.12、Node.js 22.12+ 和 WebView2。请自行准备 Windows 版 Tesseract OCR，将完整运行目录放在 `dist/Tesseract-OCR/`，包括 `tesseract.exe` 和 `tessdata/chi_sim.traineddata`。本分支不附带 OCR 二进制文件或已编译的前端。
+
+在项目根目录的 Python 虚拟环境中运行
+
+```powershell
+python -m pip install -r requirements.txt
+npm.cmd --prefix frontend ci
+npm.cmd --prefix frontend run build
+python desktop_app.py
+```
+
+需要打包时运行以下命令。生成的程序会在启动时申请管理员权限。
+
+```powershell
+python -m pip install pyinstaller==6.22.3
+python -m PyInstaller --distpath build/windows DeltaForceSS.spec
+```
+
+物品名称和识别配置位于 `config.yaml`，等级和缩略图对应关系位于 `frontend/item_metadata.yaml`。修改前端资源后请重新构建前端。
+
 ## ✔ 更新
 点个星吧, 谢谢!  
-应该不会再有功能性更新了  
 **项目还在维护, 赛季更新后无法运行直接提 issue/议题 就好, 讨论我不咋看**
-准备更新一波图像界面, 想要啥新功能可以提issue
 > S12 无需更新
 > S11: **需要更新`config.yaml`文件**  
 > - 布局常规更新  

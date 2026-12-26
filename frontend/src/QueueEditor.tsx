@@ -6,8 +6,8 @@ import { ItemPicker } from './ItemPicker'
 
 type DraftItem = QueueItem & { id: number }
 
-export function QueueEditor({ station, running, close, save }: {
-  station: Station; running: boolean; close: () => void; save: (draft: QueueItem[], openedAt: number) => void
+export function QueueEditor({ station, running, close, save, saveError }: {
+  station: Station; running: boolean; saveError?: string; close: () => void; save: (draft: QueueItem[], openedAt: number) => void
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const rows = useRef<HTMLDivElement>(null)
@@ -102,7 +102,7 @@ export function QueueEditor({ station, running, close, save }: {
                 event.preventDefault()
                 move(entry.id, index + (event.key === 'ArrowUp' ? -1 : 1))
               }}><span aria-hidden="true">☰</span></button>
-            <ItemPicker label={'物品 ' + (index + 1)} options={station.options} value={entry.item}
+            <ItemPicker department={station.department} label={'物品 ' + (index + 1)} options={station.options} value={entry.item}
               change={item => update(entry.id, { item })} />
             <input aria-label={'数量 ' + (index + 1)} type="number" inputMode="numeric" value={Number.isNaN(entry.quantity) ? '' : entry.quantity} min="1" max="999" required onChange={event => update(entry.id, { quantity: event.target.valueAsNumber })} />
             <button type="button" aria-label={'删除第 ' + (index + 1) + ' 项'} disabled={draft.length === 1} onClick={() => setDraft(previous => previous.filter(item => item.id !== entry.id))}>×</button>
@@ -113,12 +113,13 @@ export function QueueEditor({ station, running, close, save }: {
           const id = nextId.current++
           setDraft(previous => [...previous, { item: 0, quantity: 1, id }])
         }}>＋ 添加物品</button>
+        {saveError && <div className="queue-notice" role="alert">{saveError}</div>}
         {stale && <div className="queue-notice" role="status">当前制造已更新。<button type="button" onClick={() => {
           setDraft(startDraft())
           setOpenedAt(producedCount(station))
         }}>重新加载队列</button></div>}
       </div>
-      <div className="editor-actions"><button type="button" onClick={close}>取消</button><button className="primary" type="submit" disabled={stale}>保存队列</button></div>
+      <div className="editor-actions"><button type="button" onClick={close}>取消</button><button className="primary" type="submit" disabled={stale || draft.length === 0}>保存队列</button></div>
     </form>
   </dialog>
 }

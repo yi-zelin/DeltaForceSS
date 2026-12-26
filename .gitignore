@@ -10,3 +10,8 @@ user_config copy.yaml
 .vscode
 /Tesseract-OCR
 /dist
+# Local desktop frontend settings
+/.deltaforce-gui.json
+/.deltaforce-gui.tmp
+__pycache__/
+/.deltaforce-trace.log*

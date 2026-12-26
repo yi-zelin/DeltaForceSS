@@ -2,6 +2,7 @@ departments:
   tech:
   # 技术中心
     枪:
+      - AN94突击步枪
       - M249轻机枪
       - QJB201轻机枪
       - PKM通用机枪
@@ -13,7 +14,6 @@ departments:
       - QCQ171冲锋枪
       - SR-3M紧凑突击步枪
       - SKS射手步枪
-      - 复合弓
       - AKM突击步枪
       - M700狙击步枪
       - PSG-1射手步枪
@@ -22,7 +22,9 @@ departments:
       - MCX LT突击步枪
       - 腾龙突击步枪
       - M14射手步枪
+      - RM227突击步枪
       - AK-12突击步枪
+      - 复合弓
     瞄具:
       # Level 4
       - 先进热融合全息瞄准镜
@@ -102,15 +104,20 @@ departments:
       - 416轻型枪托
     战术:
       # level 4
-      - OLIGHT WARRIOR 3S战术手电
-      - 蜂网遮光罩
-      - OLIGHT Odin S战术手电
-      - 耀斑战术手电
-      - PEQ-2红色激光镭指
-      - LA-3C绿色激光镭指
-      - DBAL-X2紫色激光镭指
-      - PERST-7蓝色激光镭指
+      - 稳固握把底座
+      - 平衡握把底座
+      - 侵袭后握把
+      - RK3后握把
+      - HVK旋风强化导气
       - OLIGHT Baldr Pro R多功能手电
+      - PERST-7蓝色激光镭指
+      - DBAL-X2紫色激光镭指
+      - LA-3C绿色激光镭指
+      - PEQ-2红色激光镭指
+      - 耀斑战术手电
+      - OLIGHT Odin S战术手电
+      - 蜂网遮光罩
+      - OLIGHT WARRIOR 3S战术手电
 
   work:
   # 工作台
@@ -123,6 +130,8 @@ departments:
       - 6.8x51mm AP
       - .338 Lap Mag AP
     level_5:
+      - .300 BLK TTV
+      - 9x19mm 7N30
       - 45-70 Govt FTX
       - 碳纤维穿甲箭矢
       - 9x39mm BP
@@ -130,31 +139,27 @@ departments:
       - 7.62x51mm M62
       - 7.62x39mm AP
       - 6.8x51mm Hybrid
-      - 6.8x51mm PLY-III
       - 5.8x42mm DVC12
-      - 5.8x42mm DVC12 +P
       - 5.7x28mm SS190
       - 5.56x45mm M995
       - 5.45x39mm BS
       - 4.6x30mm AP SX
       - 12.7x55mm PS12B
-      - .300 BLK
-      - .50 AE AP
-      - 5.45x39mm BS ST+
+      - .45 ACP Super
+      - .300 BLK TAC-TX
     level_4:
+      - .300 BLK TIV
+      - 5.45x39mm SPALL
+      - 5.56x45mm CINDER
       - 45-70 Govt FMJ
       - 碳纤维刺骨箭矢
       - 9x39mm SP6
-      - 9x39mm PAB-9
       - 9x19mm PBP
-      - 9x19mm CT
       - 7.62x54R LPS
       - 7.62x51mm M80
       - 7.62x39mm BP
       - 6.8x51mm FMJ
-      - 6.8x51mm PLY-II
       - 5.8x42mm DBP10
-      - 5.8x42mm DBP10 +P
       - 5.7x28mm SS193
       - 5.56x45mm M855A1
       - 5.45x39mm BT
@@ -162,35 +167,32 @@ departments:
       - 12.7x55mm PD12双头弹
       - 12.7x55mm PS12
       - 12 Gauge 龙息弹
-      - 12 Gauge独头 AP-20
+      - 12 Gauge 独头 AP-20
       - .50 AE FMJ
       - .45 ACP AP
-      - .45 ACP CT
       - .357 Magnum FMJ
-      - 5.45x39mm BT ST
-      - 5.56x45mm M855A1 APC+
+      - .300 BLK FMJ
     level_3:
       - 45-70 Govt RN
       - 玻纤柳叶箭矢
       - 9x39mm SP5
-      - 9x39mm PAB-7
       - 9x19mm AP6.3
       - 7.62x54R T46M
       - 7.62x51mm BPZ
       - 7.62x39mm PS
       - 5.8x42mm DVP88
-      - 6.8x51mm PLY-I
       - 5.7x28mm L191
       - 5.56x45mm M855
       - 5.45x39mm PS
       - 4.6x30mm Subsonic SX
       - 12.7x55mm PS12A
-      - 12 Gauge独头 FTX
+      - 12 Gauge 独头 FTX
       - 12 Gauge 箭形弹
       - .50 AE JHP
       - .45 ACP FMJ
       - .357 Magnum JHP
       - .357 Magnum 9号霰射"鼠弹"
+      - .300 BLK V-Max
       - 9x19mm RIP
       - 5.7x28mm R37.F
       - .45 ACP RIP
@@ -228,14 +230,12 @@ departments:
       - DAR突击手胸挂
       - 黑鹰野战胸挂
       - 飓风战术胸挂
-      - 赤枭装甲防弹面具
       - GN 重型夜视头盔
       - GN 久战重型夜视头盔
       - DICH-1战术头盔
       - GN 重型头盔
       - H09 防爆头盔
       - Mask-1铁壁头盔
-      - 赤枭重装突击背心
       - 重型突击背心
       - FS复合防弹衣
       - Hvk-2防弹衣
